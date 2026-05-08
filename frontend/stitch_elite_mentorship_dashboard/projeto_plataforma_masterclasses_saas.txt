@@ -1,0 +1,23 @@
+PROJETO Plataforma MasterClasses SaaS
+REFERÊNCIA VISUAL PRINCIPAL Skillora LMS (conforme imagem em anexo no PDF)
+ESTILO Vercel-style  Minimalista  High-End
+
+INSTRUÇÕES DE CODIFICAÇÃO
+
+1. ARQUITETURA MULTI-TENANT
+- Desenvolve um Layout Wrapper em React que utilize variáveis de CSS (--accent-color, --professor-logo).
+- O sistema deve permitir que a identidade visual mude dinamicamente conforme o Professor logado.
+
+2. LOGICA DE VISÃO DUPLA (ROLES)
+- Implementa um componente de Grid que alterna o conteúdo baseado na prop 'userRole'.
+- VISÃO ALUNO (viewType === 'STUDENT') Mostrar cartões de cursos com barra de progresso fina e roadmap de 1 ano.
+- VISÃO PROFESSOR (viewType === 'PROFESSOR') Mostrar gestão de turmas, métricas de alunos e botão Iniciar Live.
+
+3. DESIGN SYSTEM (Baseado no PDF Estratégia V2.0)
+- Background #0a0a0a (Dark Mode profundo).
+- Bordas 0.5px solid rgba(255, 255, 255, 0.1).
+- Tipografia Geist Sans ou Inter.
+- Detalhe Adicionar uma textura de grid sutil ao fundo das secções.
+
+4. TECNOLOGIAS
+- React.js, Tailwind CSS e Framer Motion para transições suaves.

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#e2e1eb",
+                    "on-tertiary": "#2f3131",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#636565",
+                    "on-background": "#e2e1eb",
+                    "surface-bright": "#383940",
+                    "surface-container-low": "#1a1b22",
+                    "outline-variant": "#444748",
+                    "background": "#0a0a0a",
+                    "on-tertiary-container": "#636565",
+                    "tertiary": "#ffffff",
+                    "surface-tint": "#c6c6c7",
+                    "on-secondary-container": "#00311f",
+                    "surface-dim": "#12131a",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#1a1c1c",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-secondary-fixed": "#002113",
+                    "primary": "#ffffff",
+                    "surface-variant": "#33343c",
+                    "on-error": "#690005",
+                    "on-secondary": "#003824",
+                    "surface-container": "#1e1f26",
+                    "outline": "#8e9192",
+                    "primary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary-container": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#2f3037",
+                    "tertiary-fixed": "#e2e2e2",
+                    "secondary-container": "#00a572",
+                    "secondary": "#10b981",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-container-lowest": "#0c0e14",
+                    "on-primary-fixed-variant": "#454747",
+                    "on-surface-variant": "#c4c7c8",
+                    "surface-container-high": "#282a31",
+                    "inverse-primary": "#5d5f5f",
+                    "tertiary-container": "#e2e2e2",
+                    "surface-container-highest": "#33343c",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#6ffbbe",
+                    "error": "#ffb4ab",
+                    "on-primary": "#2f3131",
+                    "surface": "#12131a",
+                    "on-surface": "#e2e1eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "component-gap": "12px",
+                    "unit": "4px",
+                    "container-padding": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist Sans"],
+                    "display-lg": ["Geist Sans"],
+                    "mono-code": ["Geist Mono"],
+                    "body-base": ["Geist Sans"],
+                    "headline-md": ["Geist Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "mono-code": ["13px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-base": ["14px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .glass {
+            backdrop-filter: blur(20px);
+            background: rgba(22, 22, 22, 0.7);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-border {
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-item:hover .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface">
+<!-- Sidebar Wrapper -->
+<aside class="fixed left-0 top-0 flex flex-col p-6 gap-component-gap w-64 h-screen border-r border-white/10 bg-surface z-50">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-surface text-2xl" style="font-variation-settings: 'FILL' 1">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Skillora</span>
+<span class="font-label-sm text-label-sm text-outline">Educational Hub</span>
+</div>
+</div>
+<!-- Main Nav -->
+<nav class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-outline px-3 mb-2">Main</span>
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-surface-variant text-on-surface rounded-xl font-medium transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1">menu_book</span>
+<span class="font-label-sm text-label-sm">Meus Cursos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendário de Mentorias</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span class="font-label-sm text-label-sm">Biblioteca de Materiais</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="font-label-sm text-label-sm">Suporte</span>
+</a>
+</nav>
+<!-- Footer Nav -->
+<div class="mt-auto flex flex-col gap-2 border-t border-white/10 pt-6">
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+<!-- Upgrade Card -->
+<div class="mt-6 p-4 rounded-2xl bg-gradient-to-br from-surface-container-high to-surface-container border border-white/5 relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-secondary font-bold mb-1">Upgrade to Pro</p>
+<p class="text-[11px] text-outline mb-3 leading-tight">Acesse mentorias exclusivas 1-on-1 e conteúdo avançado.</p>
+<button class="w-full py-2 bg-white text-surface text-[12px] font-bold rounded-lg hover:opacity-90 transition-opacity">Upgrade Now</button>
+</div>
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-secondary/10 blur-2xl rounded-full"></div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex flex-col min-h-screen">
+<!-- Header -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold">Minhas Especializações &amp; Mentorias</h1>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="bg-white/5 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:outline-none focus:border-white/40 transition-all" placeholder="Pesquisar especializações..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[22px] text-outline">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-white/10">
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface">Alex Sandro</p>
+<p class="text-[10px] text-outline">Student Pro</p>
+</div>
+<img alt="Profile" class="w-10 h-10 rounded-full border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPpD6hZwA4suXQsnwPrrMkhh41phgRIxQen-oK7LOCcpUSELsZ8Z6SZ6QjWWknNtoPUDawyDQ7PgOoPrZuPZBMUE1wgwOFcJMkra4E4mnWcDeTyRzEjDuHz-F8NwTyTMwRRq8IHMSoDSF775OWhuQKeZJArub8FghdflLj2lQD1yuJM1KSfADCdGjeytCheHZV8Lw8PRlF7mbFbTZiAzCJeZdUPKNyJpq-nOZdrcShTa9oujHaAINAIg8XCV6wFfDAg14KMqLQRzeS"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8">
+<!-- Bento Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="p-6 rounded-2xl bg-surface-container border border-white/10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Cursos Concluídos</span>
+<p class="font-display-lg text-[32px] font-bold text-on-surface">12</p>
+<div class="mt-2 text-[10px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2 este mês
+                    </div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container border border-white/10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Horas de Estudo</span>
+<p class="font-display-lg text-[32px] font-bold text-on-surface">148h</p>
+<div class="mt-2 text-[10px] text-outline flex items-center gap-1">
+                        Total acumulado
+                    </div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container border border-white/10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Próxima Mentoria</span>
+<p class="font-display-lg text-[18px] font-bold text-on-surface">Amanhã, 14:00</p>
+<div class="mt-2 text-[10px] text-on-surface-variant flex items-center gap-1">
+                        UI Design com Lucas
+                    </div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container border border-white/10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Certificações</span>
+<p class="font-display-lg text-[32px] font-bold text-on-surface">08</p>
+<div class="mt-2 text-[10px] text-outline">Válidas globalmente</div>
+</div>
+</div>
+<!-- Course Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A cinematic, high-definition editorial photograph of a professional design studio workspace. A high-end monitor glows with complex interface design layers against a deep dark background. Soft ambient white lighting emphasizes clean lines and technical precision. The mood is sophisticated, focused, and premium with a monochromatic palette and subtle teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwxpniCWPnp2PaDqvnsw29Uix-KbImQucu5nalpYB2uzHMWnSY5aQwjphjguEE777V2SwRJF7hxauSIz-2FetUwgTNiofef5jX9xpvERikdW7YmaZTaKGtmTOubWm5b7qg0Ju4bfspIFsl8zkJdqSg1gURSfccuUAvs-ZVFxNHK4bXMFsCfTD5_2vrASfQE3UVhqq7j85hiygs5z47yYUHNfBQ-GGP_Nf731YUt8COFHTMX3Fw9X4jMUffVWZmSMEIJjQYE9d4lumx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Design</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">UI/UX Design Masterclass</h3>
+<!-- Progress Bar -->
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">75%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-3/4 shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A sharp, minimalist editorial shot of lines of clean React code on a dark code editor. The lighting is low-key, emphasizing the syntax highlighting in vibrant blues and purples against a deep black background. The composition feels technical, high-performance, and professionally structured, reflecting a top-tier software engineering environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPvPZ2FQPMyBB39IoplZ09JheaJJsxZrm8Mt9c6_yls4xTYHgDhtqzPGw7wEvwWAxZurUX-5wlqJR5D75Orre3gQ1th2qletqfL4DbGD-1DyIUWDkue3kR-ECzxg89Q_hs7En-OVzxxevCVJC-HEZkOvyRdU0ceT5u_wqOMIm88oa39fo06CxVkW5Zhpze917fA7T8AYuLCp19i91VP6pj89dxDcLprp06mx1wZNQ0bswGQLDAhS4RlVAMsJIDet_jXAvwHoedk7TN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Engineering</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">Fullstack React &amp; Next.js</h3>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">42%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[42%] shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A sophisticated data visualization dashboard showing glowing interconnected nodes and financial charts on a large transparent glass display. The background is a dark, moody high-end office during the blue hour. Professional lighting creates a sharp, technical aesthetic with cool blue and crisp white tones. The atmosphere is one of high-stakes analytical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI6b-6GQhNvVdEIuGFCwJLGvIO0JRFBiWwq8jR2RKQp69qEXXPWPaHTlgbFXXgELMq0MLDUVZ3_qbu6Xv1qeHQZV9Hn4Ev_lUqnoDpHM2mXDFSNoYWSpppo5OClho5Z-SP9wjKoYwcRNA_y6LluCps67E2BMl5BwjchWk2iLTlAt5-yLy5VPIxHgAZcjKo1brXs1kAryC-t52-X8YGAKqx9avsE4o82t99v25zHExXn4-CYa4T84nY88jWY1Icg35rNH3S4pfQn3jO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Business</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">Data Analysis for Leaders</h3>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">10%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[10%] shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+<!-- Skeleton Card Example -->
+<div class="bg-surface-container rounded-2xl overflow-hidden border border-white/5 opacity-60">
+<div class="h-48 bg-white/5 animate-pulse"></div>
+<div class="p-5 space-y-4">
+<div class="h-6 w-3/4 bg-white/5 rounded animate-pulse"></div>
+<div class="space-y-2">
+<div class="h-1.5 w-full bg-white/5 rounded-full"></div>
+<div class="h-10 w-full bg-white/5 rounded-xl"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional high-contrast portrait of a digital marketing strategist looking at a wall of vibrant post-it notes and campaign diagrams. The lighting is dramatic, coming from a side window, casting deep shadows and highlighting textures. The aesthetic is modern and corporate-chic, featuring a palette of deep grays, crisp whites, and pops of amber." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE-rvooUSK3NCX7mtgH-GnMKy5yc4OWIDh9S1_nCznF2no4rxrKTnyRshq_mZmFaNx1lohI4dbttM3alUxpYe4EwMm3DflYNTSsq2GRFj5RlYiezL2kUkZ83stw_QE7v9LAyf42QKYkHrtGm7kdMB8wPBUb2C2YglRfESwXwY9EGrfu11eZujWIrTgRY32DjyLKQm6-fRSuSrRmMiAzMv1OR_q4duUNAp_nQCUs_WvUm4476as7o-b5VNPs39RVnsqPeSe4a5oVSov"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Marketing</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">Advanced Digital Growth</h3>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">95%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[95%] shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up editorial photography of a modern high-end smartphone displaying a sleek mobile banking app interface. The phone rests on a dark reflective marble surface. The lighting is soft and professional, emphasizing the elegant typography and glassmorphism UI elements. The mood is premium, secure, and technologically advanced with a monochromatic dark theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQIhkVqw-IRbN8kROzoDqgYw6Xzx4rkW8LdOdbSeN6wuOmSjqLLMHZsXNs6TyIGIrvvdydU7NhWw9-BS_Dzd86dGgy6NLStdrTrAPcXTLeJn1JzPqBf1keOI--I_avjZbMPUVxE8ifJZM0Kmjt6-NM5KPd6Cm_Dy_mO3Gb_jg7sr51ke2KyFnxJTVq_8Y27cxItPzFE67WKzodh39lMbPcgdDATFBCQIRGWzlOSitjEIeJkS7X9FdYum477PcqULhwIx0Mtt92kaCc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Mobile</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">iOS Development with Swift</h3>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">22%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[22%] shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden card-border hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A dark, high-tech command center visualization with glowing holographic cybersecurity shields and streaming data code. The aesthetic is inspired by advanced mainframe systems, featuring deep blacks and intense neon green accents. Precise digital lighting creates a sense of high-stakes security and technical mastery. The atmosphere is intense, modern, and high-performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwi3RDNTP5o1dRTgHhWIi11t_z1lxwsYoIYpvsxPn2Iyf5vUvgitfaE-YONYw4iaDhH1nTfyf_XL72EQlCgZ99wVuwS3oNabhA4e7bbZ_x_dptLS7oowqCZrF2GLo7tV6yh8myAZiNRwzgz_PO2lK77wMzCOVgQnbguliQmVb282GMpSKvlws7FxxiXU1z2_6ar3jqy5Hkc4fgDfO7igTJ7LcKxavfe4FF0sOdTtOxFkL7tVRPQarUurOxW2IOpZygbBkC3NneqqJ7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute top-4 left-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md border border-white/10">
+<span class="font-label-sm text-[10px] text-on-surface uppercase tracking-widest">Security</span>
+</div>
+</div>
+<div class="p-5 flex flex-col h-full">
+<h3 class="font-headline-md text-[18px] font-bold mb-4 line-clamp-1">Ethical Hacking Essentials</h3>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-[10px] text-outline font-mono-code uppercase tracking-tighter">Progresso</span>
+<span class="text-[10px] text-on-surface font-mono-code">58%</span>
+</div>
+<div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[58%] shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-white text-surface text-sm font-bold rounded-xl active:scale-95 transition-all group-hover:bg-secondary group-hover:text-white">
+                            Continuar Aula
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination Shell -->
+<footer class="mt-12 flex justify-between items-center py-6 border-t border-white/10">
+<p class="text-[12px] text-outline">Exibindo <span class="text-on-surface">6</span> de <span class="text-on-surface">24</span> especializações</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-on-surface text-[12px] font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-outline text-[12px] hover:text-on-surface transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-outline text-[12px] hover:text-on-surface transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</footer>
+</div>
+</main>
+<!-- FAB (Suppressed on this Detail/Dashboard view but kept template logic) -->
+<!-- Not rendering FAB for Dashboard/Detail view as per guidelines -->
+</body></html>

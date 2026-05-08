@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skillora - Gestão de Turmas Anuais</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-surface": "#e2e1eb",
+                    "on-tertiary": "#2f3131",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#636565",
+                    "on-background": "#e2e1eb",
+                    "surface-bright": "#383940",
+                    "surface-container-low": "#1a1b22",
+                    "outline-variant": "#444748",
+                    "background": "#0a0a0a",
+                    "on-tertiary-container": "#636565",
+                    "tertiary": "#ffffff",
+                    "surface-tint": "#c6c6c7",
+                    "on-secondary-container": "#00311f",
+                    "surface-dim": "#12131a",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#1a1c1c",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-secondary-fixed": "#002113",
+                    "primary": "#ffffff",
+                    "surface-variant": "#161616",
+                    "on-error": "#690005",
+                    "on-secondary": "#003824",
+                    "surface-container": "#1e1f26",
+                    "outline": "#8e9192",
+                    "primary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary-container": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#2f3037",
+                    "tertiary-fixed": "#e2e2e2",
+                    "secondary-container": "#10b981",
+                    "secondary": "#4edea3",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-container-lowest": "#0c0e14",
+                    "on-primary-fixed-variant": "#454747",
+                    "on-surface-variant": "#c4c7c8",
+                    "surface-container-high": "#282a31",
+                    "inverse-primary": "#5d5f5f",
+                    "tertiary-container": "#e2e2e2",
+                    "surface-container-highest": "#33343c",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#6ffbbe",
+                    "error": "#ffb4ab",
+                    "on-primary": "#2f3131",
+                    "surface": "#12131a",
+                    "on-surface": "#e2e1eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "component-gap": "12px",
+                    "unit": "4px",
+                    "container-padding": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist Sans"],
+                    "display-lg": ["Geist Sans"],
+                    "mono-code": ["Geist Mono"],
+                    "body-base": ["Geist Sans"],
+                    "headline-md": ["Geist Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "mono-code": ["13px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-base": ["14px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: #e2e1eb;
+            font-family: 'Geist Sans', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(22, 22, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+        .standard-border {
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.05);
+            transform: scale(1.01);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="antialiased">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 flex flex-col p-6 gap-component-gap w-64 h-screen border-r border-white/10 bg-surface dark:bg-surface z-50">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-background font-bold">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Skillora</h1>
+<p class="font-label-sm text-label-sm text-outline opacity-70">Educational Hub</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-variant text-on-surface rounded-xl font-medium transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body-base text-body-base">Minhas Turmas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-body-base text-body-base">Alunos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-body-base text-body-base">Analítica</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:text-on-surface hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-base text-body-base">Chat de Mentoria</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/5 flex flex-col gap-2">
+<div class="p-4 rounded-2xl bg-white/5 border border-white/10 mb-4">
+<p class="font-label-sm text-label-sm text-secondary mb-2">Plano Professor Pro</p>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+<a class="flex items-center gap-3 px-4 py-2 text-outline hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Configuração</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-outline hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Help/Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-6 sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-white/5">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Gestão de Turmas Anuais</h2>
+<p class="font-label-sm text-label-sm text-outline">Bem-vindo de volta, Prof. Anderson</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-white/5 border border-white/10 rounded-full px-10 py-2 text-sm focus:ring-0 focus:border-white/40 w-64 transition-all" placeholder="Pesquisar turmas..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-sm">search</span>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border border-white/20">
+<img alt="Mentor profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQEf1057YQe_O9Gjle9SW9nf6HBEtSJyueDRQWAuPqsDKYavL6-sQ4-8XpL-smWF0AZvsf_0PBKNMgw0ltoleAvYHxqBoEQdVLMk2JBuB8UI-2F0XAk00ShNJDsBT-C0f3hyIWvZvUqUFZH5l60AsgFoJkDvhLQUYh6m2dh3rIZvSg-D5ZvXg2YJxXn4NmEMJ9zGEPm8wGH19R63Dz70D2HRU_pvP48r4mjN25UE0ahg9kZDOcOzlsLqVNi-sLMAYNblkoex82WMVt"/>
+</div>
+</div>
+</header>
+<section class="container-padding p-8">
+<!-- Filter Actions -->
+<div class="flex justify-between items-center mb-8">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-white text-background rounded-lg font-label-sm text-label-sm font-semibold hover:opacity-90 transition-all">Todas as Turmas</button>
+<button class="px-4 py-2 border border-white/10 rounded-lg font-label-sm text-label-sm hover:bg-white/5 transition-all">Ativas</button>
+<button class="px-4 py-2 border border-white/10 rounded-lg font-label-sm text-label-sm hover:bg-white/5 transition-all">Concluídas</button>
+</div>
+<button class="flex items-center gap-2 px-6 py-2 bg-white text-background rounded-lg font-label-sm text-label-sm font-bold transition-transform active:scale-95 shadow-lg shadow-white/5">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Nova Turma
+                </button>
+</div>
+<!-- Bento Grid Cohorts -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Cohort Card 1 -->
+<article class="glass-panel rounded-3xl overflow-hidden card-hover transition-all duration-300 flex flex-col group">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A professional dental clinic setting with high-end medical equipment and bright clinical lighting. A dentist in a modern lab coat is demonstrating implantology techniques to a group of attentive students in a high-tech auditorium. The overall aesthetic is clean, medical, and premium, with a palette of whites, deep greys, and clinical teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZmnwXg7QOc7r0pnFlKsHZRZWsj070fnbY6t19qpk-d4j-nChOkb-0SD9PoRJ6COu8UyYDrCePtYpGI7fZI1kys8uRDlYvLNIQff64lZtST-IkvR12og7il2T0lxLQ7jbu9bFXHwARD0SVcBEkqvLD6eIHAn_evjJqftCEdcycbLs7sf29-0SXykk1yUcL5n790SWbObFG-kAdVL85YnN3d0Orqifer91g0Fjb8kwu6m4St976JzRF_rVDXWVJMUHvcSAKb94VWzmS"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider flex items-center gap-1 uppercase">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                            Em Andamento
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-[20px] font-bold text-white mb-2">Elite 2026 - Implantologia Avançada</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="font-label-sm text-label-sm">45 Alunos Ativos</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm">Aula em 15min</span>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 bg-[#10b981] text-white rounded-xl font-bold text-sm transition-all hover:brightness-110 active:scale-95 shadow-xl shadow-[#10b981]/20">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+                                Iniciar Live
+                            </button>
+<button class="py-3 border border-white/10 text-white rounded-xl font-bold text-sm hover:bg-white/5 transition-all">
+                                Gerir Turma
+                            </button>
+</div>
+</div>
+</article>
+<!-- Cohort Card 2 -->
+<article class="glass-panel rounded-3xl overflow-hidden card-hover transition-all duration-300 flex flex-col group">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A sophisticated data analysis command center with large monitors displaying complex 3D charts and financial algorithms. The room is dimly lit with deep blue and purple neon highlights reflecting off sleek black surfaces. The visual style is highly technical, futuristic, and focused, emphasizing data precision and elite professional performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmWXpFlUzTrouIKBHDV8nPZZGIRstZfROajqL4QMn-s0dSGoN_rgFTgHBnqqG3_OdYc7iqd_63GCE9MP8MjunNFXKj-SOCVqLwmE7hYlZgqdQY1vQPUGv6xw23xzbsHwIGMz46WE2qZQNSCKX-rd9Kd4WXZcyitVx3-zYDbprqlRFlhj2A_3UzxfA-g6pfaZnckCj5nCWis7UtXLfSJtTQ3SPaR0J0gipFOYXs1KSQcFjR9fygI9tWuZdS_Ha614IYWhP_ujUWUIcQ"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider flex items-center gap-1 uppercase">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                            Em Andamento
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-[20px] font-bold text-white mb-2">Master em Data Science 2025</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="font-label-sm text-label-sm">82 Alunos Ativos</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm">94% Engajamento</span>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 bg-[#10b981] text-white rounded-xl font-bold text-sm transition-all hover:brightness-110 active:scale-95 shadow-xl shadow-[#10b981]/20">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+                                Iniciar Live
+                            </button>
+<button class="py-3 border border-white/10 text-white rounded-xl font-bold text-sm hover:bg-white/5 transition-all">
+                                Gerir Turma
+                            </button>
+</div>
+</div>
+</article>
+<!-- Loading Skeleton Placeholder -->
+<div class="glass-panel rounded-3xl overflow-hidden border border-white/5 flex flex-col animate-pulse">
+<div class="h-56 bg-white/5 w-full"></div>
+<div class="p-6">
+<div class="h-6 bg-white/10 w-3/4 rounded-md mb-4"></div>
+<div class="h-4 bg-white/5 w-1/2 rounded-md mb-8"></div>
+<div class="grid grid-cols-2 gap-3">
+<div class="h-12 bg-white/5 rounded-xl"></div>
+<div class="h-12 bg-white/5 rounded-xl"></div>
+</div>
+</div>
+</div>
+<!-- Cohort Card 3 -->
+<article class="glass-panel rounded-3xl overflow-hidden card-hover transition-all duration-300 flex flex-col group">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An elegant, minimalist design studio with large windows overlooking a modern cityscape at dusk. A team of high-end UI designers is collaborating around a massive touch-table displaying fluid architectural layouts. The lighting is soft and atmospheric, with a monochromatic grey and black palette and sharp accents of vibrant orange." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-uJTUyxmt0MWeSCvPVUu0rwLHvyOgVIe7vpbfw27UFfZXfgSXz-ad_RxvazTA7eEV5SF2XI6iB_3kD-2SSL9pHDORwkcTqRNnk7swRIBxpjqOSjfP_2_rlU4hCvlg0SW-c_qqzi0yx6P0lqF0fGS7TpIGYr-QEKjOFpQAp_XLrOzBJ6bsoWClNrvRk0QSTDU0IbhDZnMepdYp3mH3EBp1buAiFNlK4ZmBDjpP4L2tQRFdCnPkGhkFXKsCYo_sgBiZRWS7bQUYqIPV"/>
+<div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider flex items-center gap-1 uppercase">
+                            Agendada
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-[20px] font-bold text-white mb-2">UI Architecture &amp; Brand Systems</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="font-label-sm text-label-sm">31 Alunos Ativos</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">event</span>
+<span class="font-label-sm text-label-sm">Início: 02 Abr</span>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 bg-white/10 text-outline/50 cursor-not-allowed rounded-xl font-bold text-sm">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                                Iniciar Live
+                            </button>
+<button class="py-3 border border-white/10 text-white rounded-xl font-bold text-sm hover:bg-white/5 transition-all">
+                                Gerir Turma
+                            </button>
+</div>
+</div>
+</article>
+<!-- Cohort Card 4 -->
+<article class="glass-panel rounded-3xl overflow-hidden card-hover transition-all duration-300 flex flex-col group">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A clean, developer-focused workspace featuring high-resolution monitors with lines of elegant code. The lighting is low and moody, coming primarily from the backlit mechanical keyboard and the screens. The visual style is extremely minimalist and organized, emphasizing technical mastery and clean architecture in a dark, high-performance environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5twQGS6JiGPzEry9LriD0qe_u0GXENEtk7YyecYqBXAu0NuQyPe5k2pD9JgBqIrkQuJXXvgjoIfGvAaiWcA5_GrvLHOeLQNTlCBPFUI9feNfkAiKGXdX2YuqmHNJ8KMEzoImZIypY9xtc3u2yTdpqeLhymN_Aw559TDgpgNr4nyrZNhcJlLEN9qKuIAJxo9rONHbKS1BFg8e6o6jTjCVUVPUTmLsxUpg5cg__f2-Dd6nbFtTT0aHR0RjCAW21yFhaHxz0HGgYbGio"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider flex items-center gap-1 uppercase">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                            Em Andamento
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-[20px] font-bold text-white mb-2">Fullstack Engineer Masterclass</h3>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="font-label-sm text-label-sm">118 Alunos Ativos</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="font-label-sm text-label-sm">Módulo 8: Backend</span>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 bg-[#10b981] text-white rounded-xl font-bold text-sm transition-all hover:brightness-110 active:scale-95 shadow-xl shadow-[#10b981]/20">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+                                Iniciar Live
+                            </button>
+<button class="py-3 border border-white/10 text-white rounded-xl font-bold text-sm hover:bg-white/5 transition-all">
+                                Gerir Turma
+                            </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Dashboard Stats Summary Section (Bento Extension) -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="glass-panel p-6 rounded-3xl border border-white/5">
+<p class="font-label-sm text-label-sm text-outline mb-1">Total de Alunos</p>
+<h4 class="font-display-lg text-[32px] font-bold text-white">1,284</h4>
+<span class="text-secondary text-[12px] font-bold">+12% este mês</span>
+</div>
+<div class="glass-panel p-6 rounded-3xl border border-white/5">
+<p class="font-label-sm text-label-sm text-outline mb-1">Taxa de Conclusão</p>
+<h4 class="font-display-lg text-[32px] font-bold text-white">88.5%</h4>
+<span class="text-secondary text-[12px] font-bold">+2.4% vs média</span>
+</div>
+<div class="glass-panel p-6 rounded-3xl border border-white/5">
+<p class="font-label-sm text-label-sm text-outline mb-1">Média de Nota</p>
+<h4 class="font-display-lg text-[32px] font-bold text-white">4.92</h4>
+<span class="text-outline text-[12px] font-bold">Base: 1,5k reviews</span>
+</div>
+<div class="glass-panel p-6 rounded-3xl border border-white/5">
+<p class="font-label-sm text-label-sm text-outline mb-1">Turmas Ativas</p>
+<h4 class="font-display-lg text-[32px] font-bold text-white">12</h4>
+<span class="text-white text-[12px] font-bold opacity-50">Capacidade 85%</span>
+</div>
+</div>
+</section>
+<!-- Footer / Pagination -->
+<footer class="p-8 border-t border-white/5 flex justify-between items-center text-outline">
+<p class="font-label-sm text-label-sm">Mostrando 4 de 12 turmas gerenciadas</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 text-xs transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 text-xs transition-all">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</footer>
+</main>
+<!-- Contextual Floating Action Button -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="flex items-center gap-2 px-6 py-4 bg-secondary-container text-white rounded-full font-bold shadow-2xl shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">chat</span>
+<span>Mensagens (3)</span>
+</button>
+</div>
+</body></html>
